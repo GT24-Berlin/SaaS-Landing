@@ -4,7 +4,6 @@
  */
 import { Target, CalendarClock, BellRing, Bot, BarChart3 } from "lucide-react";
 import { cn } from "@/lib/utils";
-import Placeholder from "./Placeholder";
 
 const USPS = [
   {
@@ -87,16 +86,17 @@ export default function USP() {
           ))}
         </div>
 
-        {/* Quantified highlight */}
+        {/* Quantified highlight – echte Modellrechnung */}
         <div className="reveal mt-8">
           <div className="glass-strong flex flex-col items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[#1B9AAA]/15 to-[#F2A341]/15 px-6 py-10 text-center">
             <p className="font-display text-4xl font-800 text-white sm:text-5xl">
-              bis zu <Placeholder label="[[X]]" className="text-2xl sm:text-3xl align-middle" /> %
+              bis zu <span className="text-gradient">60–90 %</span>
             </p>
             <p className="max-w-xl text-base text-white/75">
-              weniger administrativer Aufwand pro Fall – durch automatisierte
-              Koordination und ein zentrales Case-Management.
-              <span className="ml-1 text-white/45">(Platzhalter, intern zu validieren)</span>
+              weniger administrativer Aufwand pro Fall – von durchschnittlich
+              ca. 125 Minuten auf ca. 25 Minuten je Fall, weil Terminkoordination,
+              Dokumentenaustausch und Status-Updates automatisiert laufen.
+              <span className="ml-1 text-white/45">(Modellrechnung)</span>
             </p>
           </div>
         </div>

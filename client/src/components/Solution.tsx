@@ -14,7 +14,7 @@ const STEPS = [
     n: "02",
     icon: Inbox,
     title: "Fall-Zuweisung",
-    text: "Sie erhalten vorqualifizierte Fälle, die zu Ihrem Profil passen – mit allen Unterlagen im Token-Portal.",
+    text: "Sie erhalten vorqualifizierte Fälle, die zu Ihrem Profil passen – inklusive Unfalldaten, Versicherung und Dokumenten im geschützten Fallbereich.",
   },
   {
     n: "03",
@@ -36,7 +36,7 @@ export default function Solution() {
             Ein Betriebssystem für die Schadenabwicklung
           </h2>
           <p className="mt-4 text-lg text-white/70">
-            Token-Portal, automatisierte Terminkoordination, Dreifach-Kalender-Sync,
+            Geschützter Fallbereich, automatisierte Terminkoordination, Dreifach-Kalender-Sync,
             KI-Telefon-Agent und ein Self-Service-Kundenportal – gebündelt in einer
             Oberfläche.
           </p>

@@ -91,12 +91,12 @@ export default function Hero() {
 
           {/* Floating stat cards */}
           <div className="glass absolute -left-4 bottom-8 hidden rounded-2xl px-4 py-3 sm:block">
-            <p className="text-xs text-white/60">Reaktionszeit</p>
-            <p className="mt-1"><Placeholder label="[[KPI_REAKTION]]" /></p>
+            <p className="text-xs text-white/60">Aufwand je Fall</p>
+            <p className="mt-1 font-display text-lg font-700 text-white">≈ 25 Min <span className="text-xs font-normal text-white/50">statt 125</span></p>
           </div>
           <div className="glass absolute -right-3 top-10 hidden rounded-2xl px-4 py-3 sm:block">
             <p className="text-xs text-white/60">Weniger Aufwand</p>
-            <p className="mt-1 font-display text-sm font-700 text-[#F2A341]">bis zu <Placeholder label="[[X]]" /> %</p>
+            <p className="mt-1 font-display text-lg font-700 text-[#F2A341]">bis zu 90 %</p>
           </div>
         </div>
       </div>

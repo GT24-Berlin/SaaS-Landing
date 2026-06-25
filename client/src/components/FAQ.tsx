@@ -16,7 +16,7 @@ const FAQS = [
   },
   {
     q: "Wie steht es um den Datenschutz?",
-    a: "Gutachtery24 ist DSGVO-konform aufgebaut, die Daten werden in der EU gehostet und verschlüsselt übertragen. Sie behalten die Kontrolle über die Unterlagen in Ihrem Token-Portal.",
+    a: "Gutachtery24 ist DSGVO-konform aufgebaut, die Daten werden in der EU gehostet und verschlüsselt übertragen. Sie behalten die Kontrolle über alle Unterlagen in Ihrem geschützten Fallbereich.",
   },
   {
     q: "Lässt sich die Plattform in bestehende Abläufe integrieren?",

@@ -44,6 +44,7 @@ export default function Footer() {
             <ul className="mt-4 space-y-3 text-sm text-white/70">
               <li><a href="#funktionen" className="transition-colors hover:text-white">Funktionen</a></li>
               <li><a href="#loesung" className="transition-colors hover:text-white">So funktioniert's</a></li>
+              <li><a href="#einsparung" className="transition-colors hover:text-white">Einsparpotenzial</a></li>
               <li><a href="#preise" className="transition-colors hover:text-white">Preise</a></li>
               <li><a href="#faq" className="transition-colors hover:text-white">FAQ</a></li>
               <li>

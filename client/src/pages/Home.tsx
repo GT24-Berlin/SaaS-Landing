@@ -8,6 +8,7 @@ import Hero from "@/components/Hero";
 import Problem from "@/components/Problem";
 import Solution from "@/components/Solution";
 import USP from "@/components/USP";
+import Savings from "@/components/Savings";
 import SocialProof from "@/components/SocialProof";
 import Features from "@/components/Features";
 import Pricing from "@/components/Pricing";
@@ -35,6 +36,7 @@ export default function Home() {
         <Problem />
         <Solution />
         <USP />
+        <Savings />
         <SocialProof />
         <Features />
         <Pricing />

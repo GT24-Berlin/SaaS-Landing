@@ -11,7 +11,7 @@ const TIERS = [
     name: "Starter",
     desc: "Für Einzel-Gutachter und kleine Büros, die digital starten.",
     features: [
-      "Token-Portal & Case-Management",
+      "Geschützter Fallbereich & Case-Management",
       "Einzel-Kalender-Sync",
       "Automatische Erinnerungen",
       "E-Mail-Support",
