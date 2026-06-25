@@ -1,3 +1,9 @@
+/**
+ * Gutachtery24 – "Lumen Depth" Design System
+ * Liquid Glass / Glassmorphism on deep navy.
+ * Base: Navy #0B2545 / #13315C · Accent Teal #1B9AAA · CTA Amber #F2A341
+ * Fonts: Sora (display) + Inter (body)
+ */
 @import "tailwindcss";
 @import "tw-animate-css";
 
@@ -40,91 +46,86 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
+
+  /* Brand tokens */
+  --color-navy-900: #081a33;
+  --color-navy-800: #0b2545;
+  --color-navy-700: #13315c;
+  --color-navy-600: #1c416f;
+  --color-teal: #1b9aaa;
+  --color-teal-light: #41c2d1;
+  --color-amber: #f2a341;
+  --color-amber-light: #ffc070;
+
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Sora", ui-sans-serif, system-ui, sans-serif;
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
 }
 
 :root {
-  --primary: var(--color-blue-700);
-  --primary-foreground: var(--color-blue-50);
-  --sidebar-primary: var(--color-blue-600);
-  --sidebar-primary-foreground: var(--color-blue-50);
-  --chart-1: var(--color-blue-300);
-  --chart-2: var(--color-blue-500);
-  --chart-3: var(--color-blue-600);
-  --chart-4: var(--color-blue-700);
-  --chart-5: var(--color-blue-800);
-  --radius: 0.65rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.235 0.015 65);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.235 0.015 65);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.235 0.015 65);
-  --secondary: oklch(0.98 0.001 286.375);
-  --secondary-foreground: oklch(0.4 0.015 65);
-  --muted: oklch(0.967 0.001 286.375);
-  --muted-foreground: oklch(0.552 0.016 285.938);
-  --accent: oklch(0.967 0.001 286.375);
-  --accent-foreground: oklch(0.141 0.005 285.823);
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.985 0 0);
-  --border: oklch(0.92 0.004 286.32);
-  --input: oklch(0.92 0.004 286.32);
-  --ring: oklch(0.623 0.214 259.815);
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.235 0.015 65);
-  --sidebar-accent: oklch(0.967 0.001 286.375);
-  --sidebar-accent-foreground: oklch(0.141 0.005 285.823);
-  --sidebar-border: oklch(0.92 0.004 286.32);
-  --sidebar-ring: oklch(0.623 0.214 259.815);
-}
-
-.dark {
-  --primary: var(--color-blue-700);
-  --primary-foreground: var(--color-blue-50);
-  --sidebar-primary: var(--color-blue-500);
-  --sidebar-primary-foreground: var(--color-blue-50);
-  --background: oklch(0.141 0.005 285.823);
-  --foreground: oklch(0.85 0.005 65);
-  --card: oklch(0.21 0.006 285.885);
-  --card-foreground: oklch(0.85 0.005 65);
-  --popover: oklch(0.21 0.006 285.885);
-  --popover-foreground: oklch(0.85 0.005 65);
-  --secondary: oklch(0.24 0.006 286.033);
-  --secondary-foreground: oklch(0.7 0.005 65);
-  --muted: oklch(0.274 0.006 286.033);
-  --muted-foreground: oklch(0.705 0.015 286.067);
-  --accent: oklch(0.274 0.006 286.033);
-  --accent-foreground:  oklch(0.92 0.005 65);
-  --destructive: oklch(0.704 0.191 22.216);
-  --destructive-foreground: oklch(0.985 0 0);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.488 0.243 264.376);
-  --chart-1: var(--color-blue-300);
-  --chart-2: var(--color-blue-500);
-  --chart-3: var(--color-blue-600);
-  --chart-4: var(--color-blue-700);
-  --chart-5: var(--color-blue-800);
-  --sidebar: oklch(0.21 0.006 285.885);
-  --sidebar-foreground: oklch(0.85 0.005 65);
-  --sidebar-accent: oklch(0.274 0.006 286.033);
-  --sidebar-accent-foreground:  oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.488 0.243 264.376);
+  --radius: 1.1rem;
+  /* Dark, navy-based design — values in oklch for tailwind tokens */
+  --background: oklch(0.21 0.045 250);
+  --foreground: oklch(0.97 0.01 230);
+  --card: oklch(0.27 0.05 250);
+  --card-foreground: oklch(0.97 0.01 230);
+  --popover: oklch(0.24 0.05 250);
+  --popover-foreground: oklch(0.97 0.01 230);
+  --primary: oklch(0.66 0.13 205);
+  --primary-foreground: oklch(0.16 0.04 250);
+  --secondary: oklch(0.32 0.05 250);
+  --secondary-foreground: oklch(0.97 0.01 230);
+  --muted: oklch(0.32 0.04 250);
+  --muted-foreground: oklch(0.74 0.03 230);
+  --accent: oklch(0.78 0.14 70);
+  --accent-foreground: oklch(0.18 0.04 250);
+  --destructive: oklch(0.6 0.22 25);
+  --destructive-foreground: oklch(0.98 0 0);
+  --border: oklch(1 0 0 / 14%);
+  --input: oklch(1 0 0 / 16%);
+  --ring: oklch(0.66 0.13 205);
+  --chart-1: oklch(0.66 0.13 205);
+  --chart-2: oklch(0.78 0.14 70);
+  --chart-3: oklch(0.7 0.1 220);
+  --chart-4: oklch(0.55 0.12 200);
+  --chart-5: oklch(0.85 0.1 80);
+  --sidebar: oklch(0.21 0.045 250);
+  --sidebar-foreground: oklch(0.97 0.01 230);
+  --sidebar-primary: oklch(0.66 0.13 205);
+  --sidebar-primary-foreground: oklch(0.16 0.04 250);
+  --sidebar-accent: oklch(0.32 0.05 250);
+  --sidebar-accent-foreground: oklch(0.97 0.01 230);
+  --sidebar-border: oklch(1 0 0 / 14%);
+  --sidebar-ring: oklch(0.66 0.13 205);
 }
 
 @layer base {
   * {
     @apply border-border outline-ring/50;
   }
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+  }
   body {
     @apply bg-background text-foreground;
+    font-family: var(--font-sans);
+    background-color: #0b2545;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  h1, h2, h3, h4, h5 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+  ::selection {
+    background: rgba(242, 163, 65, 0.3);
+    color: #fff;
   }
   button:not(:disabled),
   [role="button"]:not([aria-disabled="true"]),
-  [type="button"]:not(:disabled),
-  [type="submit"]:not(:disabled),
-  [type="reset"]:not(:disabled),
   a[href],
   select:not(:disabled),
   input[type="checkbox"]:not(:disabled),
@@ -134,44 +135,151 @@
 }
 
 @layer components {
-  /**
-   * Custom container utility that centers content and adds responsive padding.
-   *
-   * This overrides Tailwind's default container behavior to:
-   * - Auto-center content (mx-auto)
-   * - Add responsive horizontal padding
-   * - Set max-width for large screens
-   *
-   * Usage: <div className="container">...</div>
-   *
-   * For custom widths, use max-w-* utilities directly:
-   * <div className="max-w-6xl mx-auto px-4">...</div>
-   */
   .container {
     width: 100%;
     margin-left: auto;
     margin-right: auto;
-    padding-left: 1rem; /* 16px - mobile padding */
-    padding-right: 1rem;
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
   }
-
   .flex {
     min-height: 0;
     min-width: 0;
   }
-
   @media (min-width: 640px) {
-    .container {
-      padding-left: 1.5rem; /* 24px - tablet padding */
-      padding-right: 1.5rem;
+    .container { padding-left: 1.5rem; padding-right: 1.5rem; }
+  }
+  @media (min-width: 1024px) {
+    .container { padding-left: 2rem; padding-right: 2rem; max-width: 1240px; }
+  }
+
+  /* ---- Liquid Glass primitives ---- */
+  .glass {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    box-shadow:
+      0 1px 0 0 rgba(255, 255, 255, 0.12) inset,
+      0 20px 50px -20px rgba(0, 0, 0, 0.55);
+  }
+  .glass-strong {
+    background: rgba(255, 255, 255, 0.085);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    box-shadow:
+      0 1px 0 0 rgba(255, 255, 255, 0.16) inset,
+      0 24px 60px -24px rgba(0, 0, 0, 0.6);
+  }
+  /* Fallback for browsers without backdrop-filter */
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .glass, .glass-strong {
+      background: rgba(19, 49, 92, 0.85);
     }
   }
 
-  @media (min-width: 1024px) {
-    .container {
-      padding-left: 2rem; /* 32px - desktop padding */
-      padding-right: 2rem;
-      max-width: 1280px; /* Standard content width */
-    }
+  .text-gradient {
+    background: linear-gradient(100deg, #41c2d1 0%, #ffc070 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
   }
+
+  /* Editable placeholder chip — signals "fill me with real data" without looking like raw code */
+  .ph {
+    display: inline-block;
+    border-radius: 0.4em;
+    padding: 0 0.4em;
+    background: rgba(242, 163, 65, 0.14);
+    border: 1px dashed rgba(242, 163, 65, 0.5);
+    color: #ffc070;
+    font-size: 0.85em;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+  }
+
+  /* Amber glow CTA */
+  .btn-glow {
+    position: relative;
+    background: linear-gradient(135deg, #f2a341 0%, #f08b1d 100%);
+    color: #1a1205;
+    box-shadow:
+      0 8px 24px -6px rgba(242, 163, 65, 0.55),
+      0 0 0 1px rgba(255, 200, 120, 0.4) inset;
+    transition: transform 0.18s var(--ease-out), box-shadow 0.18s var(--ease-out);
+  }
+  .btn-glow:hover {
+    transform: translateY(-2px);
+    box-shadow:
+      0 14px 36px -6px rgba(242, 163, 65, 0.7),
+      0 0 0 1px rgba(255, 210, 140, 0.55) inset;
+  }
+  .btn-glow:active { transform: scale(0.97); }
+}
+
+/* ---- Background aurora blobs ---- */
+.aurora-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  background:
+    radial-gradient(120% 120% at 50% -10%, #13315c 0%, #0b2545 45%, #081a33 100%);
+}
+.aurora-blob {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(90px);
+  opacity: 0.5;
+  will-change: transform;
+}
+.aurora-blob.teal {
+  width: 50vw; height: 50vw;
+  background: radial-gradient(circle, rgba(27,154,170,0.7), transparent 65%);
+  top: -10%; left: -8%;
+  animation: drift1 22s var(--ease-in-out) infinite alternate;
+}
+.aurora-blob.amber {
+  width: 42vw; height: 42vw;
+  background: radial-gradient(circle, rgba(242,163,65,0.45), transparent 65%);
+  bottom: -12%; right: -6%;
+  animation: drift2 26s var(--ease-in-out) infinite alternate;
+}
+.aurora-blob.teal2 {
+  width: 36vw; height: 36vw;
+  background: radial-gradient(circle, rgba(65,194,209,0.4), transparent 65%);
+  top: 40%; right: 20%;
+  animation: drift3 30s var(--ease-in-out) infinite alternate;
+}
+
+@keyframes drift1 {
+  0% { transform: translate(0,0) scale(1); }
+  100% { transform: translate(8vw, 6vh) scale(1.15); }
+}
+@keyframes drift2 {
+  0% { transform: translate(0,0) scale(1); }
+  100% { transform: translate(-7vw, -5vh) scale(1.2); }
+}
+@keyframes drift3 {
+  0% { transform: translate(0,0) scale(1); }
+  100% { transform: translate(-6vw, 7vh) scale(1.1); }
+}
+
+/* Scroll reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.7s var(--ease-out), transform 0.7s var(--ease-out);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aurora-blob { animation: none; }
+  .reveal { transition: none; opacity: 1; transform: none; }
+  html { scroll-behavior: auto; }
 }
