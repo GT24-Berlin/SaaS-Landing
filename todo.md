@@ -22,12 +22,13 @@
 - [x] Erfolgsseite /buchung/erfolg mit Statusabfrage
 - [x] Vitest-Tests für Produktkatalog & Checkout-Logik (10 Tests grün)
 
-## Offen (vom Kunden zu liefern)
-- [ ] Echte Stripe-Price-IDs in shared/products.ts eintragen (price_...)
-- [ ] Metered/Usage-Preise für variable Komponente (pro Auftrag / pro Minute) in Stripe anlegen
+## Offen (vom Kunden zu liefern – bewusst NICHT erfunden)
+- [ ] HANDOVER: Echte Stripe-Price-IDs als Secrets setzen (STRIPE_PRICE_PARTNER_BASIS/PRO/ELITE, STRIPE_PRICE_VOICE_BASIS/PRO/ELITE)
+- [ ] HANDOVER: Metered/Usage-Preise für variable Komponente (pro Auftrag / pro Minute) in Stripe anlegen
 - [x] Rechtstexte: Impressum, Datenschutz, AGB als Unterseiten (Vorlagen mit Platzhaltern)
-- [ ] Verbleibende Platzhalter: Testimonials, KPIs, Partnerzahl
-- [ ] Rechtstext-Platzhalter ([[Firma]], [[Anschrift]], [[USt-IdNr.]] etc.) anwaltlich prüfen & befüllen
+- [ ] HANDOVER: O-Ton-Referenzen in SocialProof (3 Slots) nach Freigabe befüllen
+- [ ] HANDOVER: Kontaktdaten im Footer (E-Mail, Telefon, Adresse/Firma) eintragen
+- [ ] HANDOVER: Rechtstext-Platzhalter ([[Firma]], [[Anschrift]], [[USt-IdNr.]] etc.) anwaltlich prüfen & befüllen
 
 ## Update 3: Rechtstext-Unterseiten
 
