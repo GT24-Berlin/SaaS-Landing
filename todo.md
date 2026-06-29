@@ -1,0 +1,29 @@
+
+## Update 2: Echte Inhalte, Buchungsstrecke & Stripe
+
+- [x] "Token"-Wording durchgängig durch "geschützter Fallbereich" ersetzt
+- [x] Feature-Texte an echte Plattform angeglichen (Statusverteilung, Lanes Gutachter/Anwalt, Gutachten-Kennzahlen)
+- [x] Einsparpotenzial-Section mit realen Modellwerten (-71/-76/-80/-80/-93 %) als animierte Vergleichsbalken
+- [x] Partner-Logos (Unfallprofis, advosoft, reuterkiez, Unfallprofi24) monochrom aufbereitet
+- [x] Logo-Leiste im Hero mit Hover-Farbeffekt, Platzhalter ersetzt
+- [x] CTAs auf interne Buchungsseite /buchung umgestellt
+- [x] Ghost-Button "Software-Vorschau ansehen" -> portal.gutachtery24.de (neuer Tab, UTM)
+- [x] Preis-Section auf echte GT24-Partner-Pakete (129/249/449 €) umgebaut
+- [x] Projekt auf Full-Stack (db, server, user) ausgebaut
+- [x] Stripe-Feature aktiviert + stripe SDK installiert
+- [x] bookings-Tabelle (nur Lead-/Geschäftsdaten + Stripe-IDs) angelegt
+- [x] Zentraler Produktkatalog shared/products.ts (Partner & Voice, echte Preise, Platzhalter-Price-IDs)
+- [x] Booking-Router: createCheckout (subscription) + status, mit price_data-Fallback
+- [x] Stripe-Webhook unter /api/stripe/webhook (raw body vor json parser)
+- [x] 4-Schritte-Buchungsseite /buchung mit Fortschrittsanzeige
+- [x] Partnertyp-Auswahl + § 49b BRAO Compliance-Hinweis für Anwälte
+- [x] Kontextsensitive Labels (Kanzlei/Büro/Werkstatt) je Partnertyp
+- [x] Übersicht-Schritt + "Zahlungspflichtig bestellen" -> Stripe Checkout (end-to-end getestet)
+- [x] Erfolgsseite /buchung/erfolg mit Statusabfrage
+- [x] Vitest-Tests für Produktkatalog & Checkout-Logik (10 Tests grün)
+
+## Offen (vom Kunden zu liefern)
+- [ ] Echte Stripe-Price-IDs in shared/products.ts eintragen (price_...)
+- [ ] Metered/Usage-Preise für variable Komponente (pro Auftrag / pro Minute) in Stripe anlegen
+- [ ] Rechtstexte: Impressum, Datenschutz, AGB als Unterseiten
+- [ ] Verbleibende Platzhalter: Testimonials, KPIs, Partnerzahl

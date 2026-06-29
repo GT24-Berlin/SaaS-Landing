@@ -2,7 +2,7 @@
  * Lumen Depth — sticky glass navbar. Transparent over hero, frosted on scroll.
  */
 import { useEffect, useState } from "react";
-import { ASSETS, PORTAL_URL } from "@/lib/site";
+import { ASSETS, PORTAL_URL, BOOKING_URL } from "@/lib/site";
 import { Menu, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -66,9 +66,7 @@ export default function Navbar() {
             Login
           </a>
           <a
-            href={PORTAL_URL}
-            target="_blank"
-            rel="noopener noreferrer"
+            href={BOOKING_URL}
             className="btn-glow rounded-full px-5 py-2.5 text-sm font-semibold font-display"
           >
             Partner werden
@@ -106,9 +104,8 @@ export default function Navbar() {
             ))}
           </div>
           <a
-            href={PORTAL_URL}
-            target="_blank"
-            rel="noopener noreferrer"
+            href={BOOKING_URL}
+            onClick={() => setOpen(false)}
             className="btn-glow mt-3 block rounded-full px-5 py-3 text-center text-sm font-semibold font-display"
           >
             Jetzt Partner werden

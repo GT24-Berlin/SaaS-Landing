@@ -2,9 +2,10 @@
  * Lumen Depth — Hero / Attention. Asymmetric text-left / visual-right.
  * Value prop in 6–9 words. Primary CTA → portal; secondary anchor scroll.
  */
-import { ASSETS } from "@/lib/site";
-import CTAButton from "./CTAButton";
+import { ASSETS, PORTAL_URL } from "@/lib/site";
+import { CTAButton, GhostButton } from "./CTAButton";
 import Placeholder from "./Placeholder";
+import PartnerLogos from "./PartnerLogos";
 import { ShieldCheck, MapPin, Sparkles } from "lucide-react";
 
 export default function Hero() {
@@ -33,12 +34,9 @@ export default function Hero() {
 
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
             <CTAButton size="lg">Kostenlos Partner werden</CTAButton>
-            <a
-              href="#funktionen"
-              className="inline-flex items-center justify-center rounded-full border border-white/20 bg-white/5 px-7 py-4 text-base font-semibold text-white backdrop-blur transition-all duration-200 hover:bg-white/10"
-            >
-              Funktionen ansehen
-            </a>
+            <GhostButton size="lg" href={PORTAL_URL} external>
+              Software-Vorschau ansehen
+            </GhostButton>
           </div>
 
           {/* Trust bar */}
@@ -57,22 +55,8 @@ export default function Hero() {
             </span>
           </div>
 
-          {/* Partner logos placeholder */}
-          <div className="mt-6">
-            <p className="mb-2 text-xs uppercase tracking-wider text-white/40">Partner-Logos einfügen</p>
-            <div className="flex flex-wrap items-center gap-3 opacity-80">
-              {["[[PARTNERLOGO_1]]", "[[PARTNERLOGO_2]]", "[[PARTNERLOGO_3]]", "[[PARTNERLOGO_4]]"].map(
-                (p) => (
-                  <div
-                    key={p}
-                    className="flex h-9 items-center rounded-md border border-dashed border-white/20 bg-white/5 px-3 text-[11px] font-medium text-white/50"
-                  >
-                    {p}
-                  </div>
-                ),
-              )}
-            </div>
-          </div>
+          {/* Partner logos – monochrome row with hover color reveal */}
+          <PartnerLogos />
         </div>
 
         {/* Visual */}

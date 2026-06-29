@@ -2,7 +2,8 @@
  * Lumen Depth — Finaler CTA-Block. Kontrastreicher Navy→Teal-Verlauf,
  * seriöse Knappheit (begrenzte Partnerplätze pro Region).
  */
-import CTAButton from "./CTAButton";
+import { CTAButton, GhostButton } from "./CTAButton";
+import { PORTAL_URL } from "@/lib/site";
 import { MapPin } from "lucide-react";
 
 export default function FinalCTA() {
@@ -40,10 +41,13 @@ export default function FinalCTA() {
 
           <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <CTAButton size="lg">Jetzt Partner werden</CTAButton>
-            <span className="text-sm text-white/70">
-              Unverbindlich · keine Kreditkarte nötig
-            </span>
+            <GhostButton size="lg" href={PORTAL_URL} external>
+              Software-Vorschau ansehen
+            </GhostButton>
           </div>
+          <p className="mt-4 text-sm text-white/70">
+            Unverbindlich · keine Kreditkarte nötig
+          </p>
         </div>
       </div>
     </section>
