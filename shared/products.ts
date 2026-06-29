@@ -4,10 +4,12 @@
  * Preise stammen aus der verbindlichen Preistabelle des Kunden.
  * Beträge sind in Cent (EUR) hinterlegt, um Rundungsfehler zu vermeiden.
  *
- * stripePriceId: ECHTE Stripe-Price-IDs hier eintragen, sobald in Stripe
- * angelegt (Format: "price_...."). Solange der Platzhalter "PRICE_ID_..."
- * gesetzt ist, erzeugt der Checkout die Position dynamisch via price_data
- * (Fallback), damit die Strecke sofort testbar bleibt.
+ * Stripe-Price-IDs: Bevorzugt ueber Projekt-Secrets/Env nach der Konvention
+ * STRIPE_PRICE_<PRODUCT>_<PLAN> (z. B. STRIPE_PRICE_PARTNER_PRO) setzen.
+ * Alternativ kann eine echte ID (Format "price_...") direkt im Feld
+ * stripePriceId hinterlegt werden. Ist weder Env noch Katalog-ID gesetzt,
+ * erzeugt der Checkout die Position dynamisch via price_data (Fallback),
+ * damit die Strecke sofort testbar bleibt. Siehe resolveStripePriceId().
  */
 
 export type ProductLine = "partner" | "voice";
@@ -49,7 +51,7 @@ export const PRODUCTS: Record<ProductLine, Product> = {
         monthlyAmount: 12900,
         variableLabel: "+ 349 € pro Auftrag",
         features: ["1 Nutzer", "1 Kalendersystem", "Standard-Priorität"],
-        stripePriceId: "PRICE_ID_PARTNER_BASIS",
+        stripePriceId: "", // via STRIPE_PRICE_PARTNER_BASIS (Env) setzen
       },
       {
         id: "pro",
@@ -63,7 +65,7 @@ export const PRODUCTS: Record<ProductLine, Product> = {
           "Priorität Mittelklasse",
           "Analytics-Dashboard",
         ],
-        stripePriceId: "PRICE_ID_PARTNER_PRO",
+        stripePriceId: "", // via STRIPE_PRICE_PARTNER_PRO (Env) setzen
       },
       {
         id: "elite",
@@ -76,7 +78,7 @@ export const PRODUCTS: Record<ProductLine, Product> = {
           "API-Zugang",
           "Top-Priorität Oberklasse",
         ],
-        stripePriceId: "PRICE_ID_PARTNER_ELITE",
+        stripePriceId: "", // via STRIPE_PRICE_PARTNER_ELITE (Env) setzen
       },
     ],
   },
@@ -92,7 +94,7 @@ export const PRODUCTS: Record<ProductLine, Product> = {
         monthlyAmount: 21900,
         variableLabel: "200 Freiminuten, danach 0,39 €/Min.",
         features: ["Basis-Sprachmodell", "Standard-Begrüßung", "Anrufprotokoll"],
-        stripePriceId: "PRICE_ID_VOICE_BASIS",
+        stripePriceId: "", // via STRIPE_PRICE_VOICE_BASIS (Env) setzen
       },
       {
         id: "pro",
@@ -105,7 +107,7 @@ export const PRODUCTS: Record<ProductLine, Product> = {
           "Terminbuchung im Call",
           "Conversion-Tracking",
         ],
-        stripePriceId: "PRICE_ID_VOICE_PRO",
+        stripePriceId: "", // via STRIPE_PRICE_VOICE_PRO (Env) setzen
       },
       {
         id: "elite",
@@ -113,7 +115,7 @@ export const PRODUCTS: Record<ProductLine, Product> = {
         monthlyAmount: 64900,
         variableLabel: "2.000 Freiminuten, danach 0,18 €/Min.",
         features: ["White-Label", "API-Integration", "Dediziertes Onboarding"],
-        stripePriceId: "PRICE_ID_VOICE_ELITE",
+        stripePriceId: "", // via STRIPE_PRICE_VOICE_ELITE (Env) setzen
       },
     ],
   },
@@ -124,9 +126,40 @@ export function findPlan(product: ProductLine, plan: PlanId): Plan | undefined {
   return PRODUCTS[product]?.plans.find((p) => p.id === plan);
 }
 
-/** Prüft, ob für einen Plan eine echte Stripe-Price-ID hinterlegt ist. */
+/** Prüft, ob ein String eine echte Stripe-Price-ID ist (Format "price_..."). */
+export function isRealPriceId(value: string | undefined | null): boolean {
+  return typeof value === "string" && value.startsWith("price_");
+}
+
+/** Prüft, ob für einen Plan im Katalog selbst eine echte Stripe-Price-ID hinterlegt ist. */
 export function hasRealPriceId(plan: Plan): boolean {
-  return plan.stripePriceId.startsWith("price_");
+  return isRealPriceId(plan.stripePriceId);
+}
+
+/**
+ * Env-Variablenname für die echte Stripe-Price-ID eines Plans.
+ * Konvention: STRIPE_PRICE_<PRODUCT>_<PLAN>, z. B. STRIPE_PRICE_PARTNER_PRO.
+ * Diese Variablen werden NUR serverseitig gelesen (siehe server/routers/booking.ts).
+ */
+export function priceEnvKey(product: ProductLine, plan: PlanId): string {
+  return `STRIPE_PRICE_${product.toUpperCase()}_${plan.toUpperCase()}`;
+}
+
+/**
+ * Löst die zu verwendende Stripe-Price-ID auf.
+ * Priorität: 1) gültige Env-Variable, 2) echte ID im Katalog, sonst undefined
+ * (dann greift der dynamische price_data-Fallback im Checkout).
+ */
+export function resolveStripePriceId(
+  product: ProductLine,
+  plan: PlanId,
+  env: Record<string, string | undefined> = {},
+): string | undefined {
+  const fromEnv = env[priceEnvKey(product, plan)];
+  if (isRealPriceId(fromEnv)) return fromEnv as string;
+  const catalogId = findPlan(product, plan)?.stripePriceId;
+  if (isRealPriceId(catalogId)) return catalogId as string;
+  return undefined;
 }
 
 /** Formatiert einen Cent-Betrag als deutsche EUR-Anzeige (ohne Nachkommastellen bei glatten Beträgen). */

@@ -3,6 +3,9 @@ import {
   PRODUCTS,
   findPlan,
   hasRealPriceId,
+  isRealPriceId,
+  priceEnvKey,
+  resolveStripePriceId,
   formatEUR,
   type Plan,
 } from "../shared/products";
@@ -36,27 +39,52 @@ describe("products catalog", () => {
   });
 });
 
-describe("hasRealPriceId", () => {
+describe("isRealPriceId / hasRealPriceId", () => {
   const base: Plan = {
     id: "pro",
     name: "Test",
     monthlyAmount: 1000,
     variableLabel: "",
     features: [],
-    stripePriceId: "PRICE_ID_PARTNER_PRO",
+    stripePriceId: "",
   };
 
-  it("treats placeholder ids as not real (triggers dynamic price_data fallback)", () => {
+  it("treats empty/placeholder ids as not real (triggers dynamic price_data fallback)", () => {
     expect(hasRealPriceId(base)).toBe(false);
+    expect(isRealPriceId("")).toBe(false);
+    expect(isRealPriceId(undefined)).toBe(false);
+    expect(isRealPriceId("PRICE_ID_PARTNER_PRO")).toBe(false);
   });
 
   it("recognises real stripe price ids", () => {
     expect(hasRealPriceId({ ...base, stripePriceId: "price_123abc" })).toBe(true);
+    expect(isRealPriceId("price_123abc")).toBe(true);
   });
 
-  it("all seeded plans currently use placeholders", () => {
+  it("seeded plans ship without hardcoded price ids (env is source of truth)", () => {
     const all = [...PRODUCTS.partner.plans, ...PRODUCTS.voice.plans];
     expect(all.every((p) => !hasRealPriceId(p))).toBe(true);
+  });
+});
+
+describe("resolveStripePriceId (env-backed)", () => {
+  it("builds the documented env key convention", () => {
+    expect(priceEnvKey("partner", "pro")).toBe("STRIPE_PRICE_PARTNER_PRO");
+    expect(priceEnvKey("voice", "elite")).toBe("STRIPE_PRICE_VOICE_ELITE");
+  });
+
+  it("prefers a valid env price id", () => {
+    const env = { STRIPE_PRICE_PARTNER_PRO: "price_live_pro" };
+    expect(resolveStripePriceId("partner", "pro", env)).toBe("price_live_pro");
+  });
+
+  it("ignores invalid env values and falls back to undefined when catalog is empty", () => {
+    const env = { STRIPE_PRICE_PARTNER_PRO: "not_a_price" };
+    expect(resolveStripePriceId("partner", "pro", env)).toBeUndefined();
+  });
+
+  it("returns undefined without env so the checkout uses the price_data fallback", () => {
+    expect(resolveStripePriceId("voice", "basis", {})).toBeUndefined();
   });
 });
 

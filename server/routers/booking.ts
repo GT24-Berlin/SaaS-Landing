@@ -3,7 +3,7 @@ import type Stripe from "stripe";
 import { publicProcedure, router } from "../_core/trpc";
 import { createBooking, getBookingById, updateBooking } from "../db";
 import { stripe, isStripeConfigured } from "../stripe";
-import { PRODUCTS, findPlan, hasRealPriceId } from "@shared/products";
+import { PRODUCTS, findPlan, resolveStripePriceId } from "@shared/products";
 
 const productEnum = z.enum(["partner", "voice"]);
 const planEnum = z.enum(["basis", "pro", "elite"]);
@@ -58,10 +58,16 @@ export const bookingRouter = router({
         };
       }
 
-      // 3) Line item: echte Price-ID nutzen, sonst dynamisch (price_data) als Fallback.
+      // 3) Line item: echte Price-ID aus Env/Katalog nutzen, sonst dynamisch
+      //    (price_data) als Fallback, damit die Strecke ohne Konfiguration testbar bleibt.
+      const resolvedPriceId = resolveStripePriceId(
+        input.product,
+        input.plan,
+        process.env,
+      );
       const lineItem: Stripe.Checkout.SessionCreateParams.LineItem =
-        hasRealPriceId(plan)
-          ? { price: plan.stripePriceId, quantity: 1 }
+        resolvedPriceId
+          ? { price: resolvedPriceId, quantity: 1 }
           : {
               quantity: 1,
               price_data: {

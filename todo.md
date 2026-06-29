@@ -46,3 +46,11 @@
 - [x] Stale Vite-Cache-Fehler (BookingSuccess) per Server-Neustart behoben
 - [x] Alle Routen liefern HTTP 200 (/, /buchung, /buchung/erfolg, /impressum, /datenschutz, /agb)
 - [x] 10/10 Vitest-Tests grün
+
+## Update 5: Stripe-Price-IDs env-basiert (keine [[Platzhalter]] mehr im Code)
+
+- [x] resolveStripePriceId/priceEnvKey/isRealPriceId in shared/products.ts ergaenzt (Env-Konvention STRIPE_PRICE_<PRODUCT>_<PLAN>)
+- [x] Booking-Router nutzt resolveStripePriceId(process.env); price_data-Fallback bleibt erhalten
+- [x] Tote [[STRIPE_PRICE_ID_*]]-Felder (stripeBasePriceId/stripeMeteredPriceId) aus site.ts entfernt
+- [x] Katalog-stripePriceId auf "" gesetzt (Env ist Source of Truth)
+- [x] Vitest erweitert: 14/14 Tests gruen, 0 TS-Fehler

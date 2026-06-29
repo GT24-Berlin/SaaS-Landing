@@ -78,9 +78,6 @@ export interface PackagePlan {
   variableLabel: string;
   /** Anzeige für Anwälte (Compliance) – ersetzt variableLabel */
   complianceLabel?: string;
-  /** Stripe Price-IDs als Platzhalter */
-  stripeBasePriceId: string;
-  stripeMeteredPriceId: string;
   features: string[];
 }
 
@@ -91,8 +88,6 @@ export const PARTNER_PLANS: PackagePlan[] = [
     monthly: 129,
     variableLabel: "+ 349 € pro Auftrag",
     complianceLabel: "Fallzuweisung im Rahmen der Flatrate enthalten",
-    stripeBasePriceId: "[[STRIPE_PRICE_ID_PARTNER_BASIS_BASE]]",
-    stripeMeteredPriceId: "[[STRIPE_PRICE_ID_PARTNER_BASIS_METERED]]",
     features: [
       "1 Nutzer",
       "1 Kalendersystem",
@@ -108,8 +103,6 @@ export const PARTNER_PLANS: PackagePlan[] = [
     monthly: 249,
     variableLabel: "+ 299 € pro Auftrag",
     complianceLabel: "Fallzuweisung im Rahmen der Flatrate enthalten",
-    stripeBasePriceId: "[[STRIPE_PRICE_ID_PARTNER_PRO_BASE]]",
-    stripeMeteredPriceId: "[[STRIPE_PRICE_ID_PARTNER_PRO_METERED]]",
     features: [
       "Bis 5 Nutzer",
       "Google + Microsoft + Apple CalDAV",
@@ -125,8 +118,6 @@ export const PARTNER_PLANS: PackagePlan[] = [
     monthly: 449,
     variableLabel: "+ 249 € pro Auftrag",
     complianceLabel: "Fallzuweisung im Rahmen der Flatrate enthalten",
-    stripeBasePriceId: "[[STRIPE_PRICE_ID_PARTNER_ELITE_BASE]]",
-    stripeMeteredPriceId: "[[STRIPE_PRICE_ID_PARTNER_ELITE_METERED]]",
     features: [
       "Unbegrenzt Nutzer, mehrere Standorte",
       "Alle Kalender, Multi-Standort",
@@ -145,8 +136,6 @@ export const VOICE_PLANS: PackagePlan[] = [
     name: "GT24 Voice Basis",
     monthly: 219,
     variableLabel: "200 Freiminuten, danach 0,39 €/Min.",
-    stripeBasePriceId: "[[STRIPE_PRICE_ID_VOICE_BASIS_BASE]]",
-    stripeMeteredPriceId: "[[STRIPE_PRICE_ID_VOICE_BASIS_METERED]]",
     features: [
       "Basis-Sprachmodell",
       "Standard-Begrüßung",
@@ -159,8 +148,6 @@ export const VOICE_PLANS: PackagePlan[] = [
     recommended: true,
     monthly: 379,
     variableLabel: "700 Freiminuten, danach 0,25 €/Min.",
-    stripeBasePriceId: "[[STRIPE_PRICE_ID_VOICE_PRO_BASE]]",
-    stripeMeteredPriceId: "[[STRIPE_PRICE_ID_VOICE_PRO_METERED]]",
     features: [
       "Eigene Wissensbasis",
       "Terminbuchung im Call",
@@ -172,8 +159,6 @@ export const VOICE_PLANS: PackagePlan[] = [
     name: "GT24 Voice Elite",
     monthly: 649,
     variableLabel: "2.000 Freiminuten, danach 0,18 €/Min.",
-    stripeBasePriceId: "[[STRIPE_PRICE_ID_VOICE_ELITE_BASE]]",
-    stripeMeteredPriceId: "[[STRIPE_PRICE_ID_VOICE_ELITE_METERED]]",
     features: [
       "White-Label",
       "API-Integration",
