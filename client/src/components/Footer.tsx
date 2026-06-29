@@ -2,6 +2,7 @@
  * Lumen Depth — Footer. Kontakt, rechtliche Links, Social, Partnerlogos, Sprachumschalter.
  */
 import { ASSETS, PORTAL_URL } from "@/lib/site";
+import { Link } from "wouter";
 import Placeholder from "./Placeholder";
 import { Mail, Phone, Linkedin, Instagram, Globe } from "lucide-react";
 import { toast } from "sonner";
@@ -79,9 +80,9 @@ export default function Footer() {
               Rechtliches
             </h4>
             <ul className="mt-4 space-y-3 text-sm text-white/70">
-              <li><button onClick={placeholderToast("Impressum")} className="transition-colors hover:text-white">Impressum</button></li>
-              <li><button onClick={placeholderToast("Datenschutz")} className="transition-colors hover:text-white">Datenschutz</button></li>
-              <li><button onClick={placeholderToast("AGB")} className="transition-colors hover:text-white">AGB</button></li>
+              <li><Link href="/impressum" className="transition-colors hover:text-white">Impressum</Link></li>
+              <li><Link href="/datenschutz" className="transition-colors hover:text-white">Datenschutz</Link></li>
+              <li><Link href="/agb" className="transition-colors hover:text-white">AGB</Link></li>
             </ul>
             <div className="mt-5 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1.5 text-xs text-white/60">
               <Globe className="h-3.5 w-3.5" />

@@ -25,5 +25,16 @@
 ## Offen (vom Kunden zu liefern)
 - [ ] Echte Stripe-Price-IDs in shared/products.ts eintragen (price_...)
 - [ ] Metered/Usage-Preise für variable Komponente (pro Auftrag / pro Minute) in Stripe anlegen
-- [ ] Rechtstexte: Impressum, Datenschutz, AGB als Unterseiten
+- [x] Rechtstexte: Impressum, Datenschutz, AGB als Unterseiten (Vorlagen mit Platzhaltern)
 - [ ] Verbleibende Platzhalter: Testimonials, KPIs, Partnerzahl
+- [ ] Rechtstext-Platzhalter ([[Firma]], [[Anschrift]], [[USt-IdNr.]] etc.) anwaltlich prüfen & befüllen
+
+## Update 3: Rechtstext-Unterseiten
+
+- [x] Wiederverwendbare LegalPage-Layout-Hülle (Glass, Aurora, Header, Footer-Light)
+- [x] Impressum-Seite (§ 5 DDG / § 18 MStV) mit markierten Platzhaltern
+- [x] Datenschutzerklärung (DSGVO, inkl. Stripe-Abschnitt) mit Platzhaltern
+- [x] AGB-Seite (B2B-SaaS) mit Platzhaltern
+- [x] Routen /impressum, /datenschutz, /agb in App.tsx verdrahtet
+- [x] Footer-Links auf echte Routen umgestellt (statt Platzhalter-Toast)
+- [x] legal-prose Typografie-Utility in index.css
