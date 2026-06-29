@@ -38,3 +38,11 @@
 - [x] Routen /impressum, /datenschutz, /agb in App.tsx verdrahtet
 - [x] Footer-Links auf echte Routen umgestellt (statt Platzhalter-Toast)
 - [x] legal-prose Typografie-Utility in index.css
+## Update 4: Social Proof & Footer ehrlich gemacht
+
+- [x] SocialProof.tsx neu: keine erfundenen Zitate/KPIs; faktische Trust-Kennzahlen (Modellrechnung), echte Partner-Logos, ehrlich markierte O-Ton-Platzhalter
+- [x] Footer.tsx: Logo-Platzhalter durch echte monochrome PARTNER_LOGOS ersetzt
+- [x] Hero.tsx: [[ANZAHL_PARTNER]] durch faktische Trust-Aussage ersetzt
+- [x] Stale Vite-Cache-Fehler (BookingSuccess) per Server-Neustart behoben
+- [x] Alle Routen liefern HTTP 200 (/, /buchung, /buchung/erfolg, /impressum, /datenschutz, /agb)
+- [x] 10/10 Vitest-Tests grün

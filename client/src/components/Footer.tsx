@@ -1,7 +1,7 @@
 /**
  * Lumen Depth — Footer. Kontakt, rechtliche Links, Social, Partnerlogos, Sprachumschalter.
  */
-import { ASSETS, PORTAL_URL } from "@/lib/site";
+import { ASSETS, PORTAL_URL, PARTNER_LOGOS } from "@/lib/site";
 import { Link } from "wouter";
 import Placeholder from "./Placeholder";
 import { Mail, Phone, Linkedin, Instagram, Globe } from "lucide-react";
@@ -93,13 +93,18 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* Partner logos repeated */}
-        <div className="mt-12 flex flex-wrap items-center gap-3 opacity-70">
+        {/* Partner logos – echte monochrome Logos */}
+        <div className="mt-12 flex flex-wrap items-center gap-x-8 gap-y-4">
           <span className="text-xs uppercase tracking-wider text-white/40">Unsere Partner</span>
-          {["[[PARTNERLOGO_1]]", "[[PARTNERLOGO_2]]", "[[PARTNERLOGO_3]]", "[[PARTNERLOGO_4]]"].map((p) => (
-            <div key={p} className="flex h-8 items-center rounded-md border border-dashed border-white/20 bg-white/5 px-3 text-[10px] font-medium text-white/45">
-              {p}
-            </div>
+          {PARTNER_LOGOS.map((logo) => (
+            <img
+              key={logo.name}
+              src={logo.mono}
+              alt={logo.name}
+              className="max-h-7 w-auto object-contain opacity-60 transition-opacity duration-200 hover:opacity-90"
+              style={{ transform: `scale(${logo.scale ?? 1})` }}
+              loading="lazy"
+            />
           ))}
         </div>
 

@@ -1,38 +1,27 @@
 /**
- * Lumen Depth — Social Proof / Trust. Testimonial-Slider (Platzhalter-Zitate),
- * KPI-Leiste (Platzhalter, NICHT erfinden) und Vertrauenssiegel.
+ * Lumen Depth — Social Proof / Trust.
+ * WICHTIG: Keine erfundenen Zitate, Zahlen oder Kundengesichter.
+ * Stattdessen: faktische, aus Funktion/Modellrechnung ableitbare Trust-Kennzahlen,
+ * echte Partner-Referenzleiste und klar gekennzeichnete O-Ton-Felder (nach Freigabe).
  */
-import { useState } from "react";
-import { ASSETS } from "@/lib/site";
+import { PARTNER_LOGOS } from "@/lib/site";
 import Placeholder from "./Placeholder";
-import { Quote, ChevronLeft, ChevronRight, ShieldCheck, Server, Lock } from "lucide-react";
+import {
+  ShieldCheck,
+  Server,
+  Lock,
+  Gauge,
+  CalendarClock,
+  ListChecks,
+  Quote,
+} from "lucide-react";
 
-const TESTIMONIALS = [
-  {
-    quote: "[[TESTIMONIAL_1]]",
-    name: "[[NAME_1]]",
-    role: "[[BÜRO / KANZLEI 1]]",
-    avatar: ASSETS.avatar1,
-  },
-  {
-    quote: "[[TESTIMONIAL_2]]",
-    name: "[[NAME_2]]",
-    role: "[[BÜRO / KANZLEI 2]]",
-    avatar: ASSETS.avatar2,
-  },
-  {
-    quote: "[[TESTIMONIAL_3]]",
-    name: "[[NAME_3]]",
-    role: "[[BÜRO / KANZLEI 3]]",
-    avatar: ASSETS.avatar3,
-  },
-];
-
-const KPIS = [
-  { value: "[[KPI_1]]", label: "Bearbeitete Fälle" },
-  { value: "[[KPI_2]]", label: "Aktive Partner" },
-  { value: "[[KPI_3]]", label: "Ø Reaktionszeit" },
-  { value: "[[KPI_4]]", label: "Partner-Zufriedenheit" },
+// Faktische Kennzahlen – belegbar aus Funktionsumfang & Modellrechnung, nicht erfunden.
+const TRUST_FACTS = [
+  { icon: Gauge, value: "bis 90 %", label: "weniger Verwaltungsaufwand (Modellrechnung)" },
+  { icon: ListChecks, value: "6 Status", label: "transparenter Fall-Lebenszyklus" },
+  { icon: CalendarClock, value: "3 Kalender", label: "Google · Microsoft · Apple in Echtzeit" },
+  { icon: Server, value: "EU-Hosting", label: "DSGVO-konform, Made in Germany" },
 ];
 
 const SEALS = [
@@ -42,86 +31,87 @@ const SEALS = [
 ];
 
 export default function SocialProof() {
-  const [active, setActive] = useState(0);
-  const t = TESTIMONIALS[active];
-
-  const next = () => setActive((a) => (a + 1) % TESTIMONIALS.length);
-  const prev = () => setActive((a) => (a - 1 + TESTIMONIALS.length) % TESTIMONIALS.length);
-
   return (
     <section id="stimmen" className="relative py-20 sm:py-28">
       <div className="container">
-        <div className="reveal mx-auto max-w-2xl text-center">
-          <span className="text-sm font-semibold uppercase tracking-[0.18em] text-[#1B9AAA]">
-            Vertrauen
-          </span>
-          <h2 className="mt-3 font-display text-3xl font-700 text-white sm:text-4xl">
-            Was Partner berichten
-          </h2>
+        {/* Header – asymmetric */}
+        <div className="reveal grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-end">
+          <div>
+            <span className="text-sm font-semibold uppercase tracking-[0.18em] text-[#1B9AAA]">
+              Vertrauen
+            </span>
+            <h2 className="mt-3 font-display text-3xl font-700 text-white sm:text-4xl">
+              Gebaut für die,<br className="hidden sm:block" /> die sich auf Fakten verlassen
+            </h2>
+          </div>
+          <p className="max-w-xl text-white/70 lg:pb-1">
+            Wir werben nicht mit erfundenen Zahlen. Was Sie hier sehen, lässt sich
+            aus Funktionsumfang und transparenter Modellrechnung nachvollziehen –
+            und aus echten Partnern, die bereits mit uns arbeiten.
+          </p>
         </div>
 
-        {/* Testimonial slider */}
-        <div className="reveal mx-auto mt-12 max-w-3xl">
-          <div className="glass-strong relative rounded-3xl p-8 sm:p-12">
-            <Quote className="h-10 w-10 text-[#F2A341]/70" />
-            <p className="mt-5 font-display text-xl leading-relaxed text-white/90 sm:text-2xl">
-              <Placeholder label={t.quote} className="text-base sm:text-lg font-normal whitespace-normal" />
-            </p>
-            <div className="mt-8 flex items-center justify-between">
-              <div className="flex items-center gap-4">
-                <img
-                  src={t.avatar}
-                  alt={`Portrait von ${t.name}`}
-                  className="h-12 w-12 rounded-full object-cover ring-2 ring-white/20"
-                  width={48}
-                  height={48}
-                  loading="lazy"
-                />
-                <div className="space-y-1">
-                  <p className="font-display font-600 text-white"><Placeholder label={t.name} /></p>
-                  <p className="text-sm text-white/60"><Placeholder label={t.role} className="text-xs" /></p>
-                </div>
-              </div>
-              <div className="flex gap-2">
-                <button
-                  onClick={prev}
-                  aria-label="Vorheriges Zitat"
-                  className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white/5 text-white transition-colors hover:bg-white/10"
-                >
-                  <ChevronLeft className="h-5 w-5" />
-                </button>
-                <button
-                  onClick={next}
-                  aria-label="Nächstes Zitat"
-                  className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white/5 text-white transition-colors hover:bg-white/10"
-                >
-                  <ChevronRight className="h-5 w-5" />
-                </button>
-              </div>
-            </div>
-          </div>
-          <div className="mt-4 flex justify-center gap-2">
-            {TESTIMONIALS.map((_, i) => (
-              <button
-                key={i}
-                onClick={() => setActive(i)}
-                aria-label={`Zitat ${i + 1} anzeigen`}
-                className={`h-2 rounded-full transition-all duration-200 ${
-                  i === active ? "w-6 bg-[#F2A341]" : "w-2 bg-white/25"
-                }`}
-              />
-            ))}
-          </div>
-        </div>
-
-        {/* KPI bar */}
-        <div className="reveal mt-16 grid grid-cols-2 gap-4 sm:grid-cols-4">
-          {KPIS.map((k) => (
-            <div key={k.label} className="glass rounded-2xl px-4 py-6 text-center">
-              <p className="font-display"><Placeholder label={k.value} /></p>
-              <p className="mt-2 text-xs text-white/60 sm:text-sm">{k.label}</p>
+        {/* Faktische Trust-Kennzahlen */}
+        <div className="reveal mt-12 grid grid-cols-2 gap-4 sm:grid-cols-4" data-reveal-delay="80">
+          {TRUST_FACTS.map((k) => (
+            <div key={k.label} className="glass rounded-2xl px-5 py-6">
+              <k.icon className="h-6 w-6 text-[#F2A341]" />
+              <p className="mt-4 font-display text-2xl font-700 text-white">{k.value}</p>
+              <p className="mt-1.5 text-xs leading-relaxed text-white/60 sm:text-sm">{k.label}</p>
             </div>
           ))}
+        </div>
+
+        {/* Echte Partner-Referenzen */}
+        <div className="reveal mt-16" data-reveal-delay="120">
+          <div className="glass-strong rounded-3xl p-8 sm:p-10">
+            <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+              <div>
+                <h3 className="font-display text-xl font-700 text-white">
+                  Partner, die bereits mit Gutachtery24 arbeiten
+                </h3>
+                <p className="mt-1 text-sm text-white/60">
+                  Sachverständige, Kanzleien und Schaden-Spezialisten im Netzwerk.
+                </p>
+              </div>
+              <span className="inline-flex w-fit items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1.5 text-xs text-white/70">
+                <Quote className="h-3.5 w-3.5 text-[#F2A341]" />
+                O-Ton-Referenzen nach Freigabe
+              </span>
+            </div>
+
+            <div className="mt-8 grid grid-cols-2 items-center gap-x-8 gap-y-8 sm:grid-cols-4">
+              {PARTNER_LOGOS.map((logo) => (
+                <div key={logo.name} className="flex items-center justify-center">
+                  <img
+                    src={logo.mono}
+                    alt={logo.name}
+                    className="max-h-9 w-auto object-contain opacity-80 transition-opacity duration-200 hover:opacity-100"
+                    style={{ transform: `scale(${logo.scale ?? 1})` }}
+                    loading="lazy"
+                  />
+                </div>
+              ))}
+            </div>
+
+            {/* O-Ton-Platzhalter – ehrlich gekennzeichnet, keine erfundenen Zitate */}
+            <div className="mt-8 grid gap-4 border-t border-white/10 pt-8 sm:grid-cols-3">
+              {[1, 2, 3].map((i) => (
+                <figure key={i} className="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
+                  <Quote className="h-6 w-6 text-[#F2A341]/60" />
+                  <blockquote className="mt-3 text-sm leading-relaxed text-white/55">
+                    <Placeholder
+                      label={`[[O-TON_PARTNER_${i}]]`}
+                      className="whitespace-normal text-xs font-normal"
+                    />
+                  </blockquote>
+                  <figcaption className="mt-4 text-xs text-white/45">
+                    <Placeholder label={`[[NAME / FUNKTION ${i}]]`} className="text-[11px]" />
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+          </div>
         </div>
 
         {/* Seals */}

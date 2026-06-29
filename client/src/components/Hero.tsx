@@ -50,8 +50,8 @@ export default function Hero() {
               Hosting in der EU · Made in Germany
             </span>
             <span className="flex items-center gap-2">
-              <Placeholder label="[[ANZAHL_PARTNER]]" />
-              aktive Partner
+              <Sparkles className="h-4 w-4 text-[#1B9AAA]" />
+              Gutachter, Kanzleien &amp; Werkstätten an einem Ort
             </span>
           </div>
 
